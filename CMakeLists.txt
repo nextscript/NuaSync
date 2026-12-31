@@ -26,9 +26,10 @@ file(GLOB_RECURSE CORE_SRC CONFIGURE_DEPENDS
 add_library(nuasync_core STATIC ${CORE_SRC})
 target_link_libraries(nuasync_core PUBLIC Qt6::Core Qt6::Network ole32 mmdevapi avrt version cfgmgr32 shell32 advapi32 runtimeobject propsys uuid ksuser)
 
+# Must stay above the include: cmake/Ui.cmake already uses it.
+option(NUASYNC_TESTS "Tests bauen" ON)
 include(cmake/Apps.cmake)
 
-option(NUASYNC_TESTS "Tests bauen" ON)
 if(NUASYNC_TESTS)
   include(FetchContent)
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
