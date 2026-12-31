@@ -1,0 +1,10 @@
+NuaSync
+
+Treiber (Ordner driver/)
+  Abgeleitet vom Microsoft-Beispiel "SimpleAudioSample". Lizenz: Microsoft Public License (MS-PL),
+  siehe licenses/Windows-driver-samples-MS-PL.txt.
+
+Anwendung (alle übrigen Quellen)
+  Eine Lizenz für die Weitergabe hat der Projektinhaber noch nicht festgelegt. Bis dahin sind alle Rechte vorbehalten.
+
+Mitgelieferte Komponenten Dritter behalten ihre eigenen Lizenzen, siehe THIRD_PARTY_NOTICES.md.

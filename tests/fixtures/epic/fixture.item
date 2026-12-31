@@ -1,0 +1,2 @@
+{ "FormatVersion": 0, "LaunchExecutable": "Binaries/Win64/Fixture.exe", "AppName": "FixtureApp",
+  "DisplayName": "Epic Fixture", "InstallLocation": "D:\\Epic\\Fixture", "AppCategories": ["public", "games", "applications"] }

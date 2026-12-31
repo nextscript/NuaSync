@@ -1,0 +1,127 @@
+; NuaSync virtual audio cable. One root-enumerated device instance = one playback/recording pair.
+; Structure follows the Microsoft SimpleAudioSample INF (MS-PL).
+[Version]
+Signature   = "$Windows NT$"
+Class       = MEDIA
+ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+DriverVer   = 12/31/2026,1.0.0.0
+CatalogFile = nuasynccable.cat
+PnpLockDown = 1
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+nuasynccable.sys = 1
+
+[DestinationDirs]
+NuaSync.CopyList = 13
+
+[Manufacturer]
+%MfgName% = NuaSync,NTamd64.10.0...19041
+
+[NuaSync.NTamd64.10.0...19041]
+%NuaSync.DeviceDesc% = NuaSync_Install, ROOT\NuaSyncCable
+
+[NuaSync.CopyList]
+nuasynccable.sys
+
+[NuaSync_Install.NT]
+Include   = ks.inf,wdmaudio.inf
+Needs     = KS.Registration,WDMAUDIO.Registration
+CopyFiles = NuaSync.CopyList
+AddReg    = NuaSync.AddReg
+
+[NuaSync.AddReg]
+HKR,,AssociatedFilters,,"wdmaud,swmidi,redbook"
+HKR,,Driver,,nuasynccable.sys
+HKR,Drivers,SubClasses,,"wave,midi,mixer"
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\midi\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%NuaSync.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Description,,%NuaSync.DeviceDesc%
+
+[NuaSync_Install.NT.HW]
+AddReg = NuaSync.HW.AddReg
+
+[NuaSync.HW.AddReg]
+HKR,,DeviceType,0x10001,0x0000001D
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GRGWGX;;;BA)(A;;GRGWGX;;;WD)(A;;GRGWGX;;;RC)"
+
+[NuaSync_Install.NT.Interfaces]
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveSpeaker%,       NuaSync.I.WaveSpeaker
+AddInterface = %KSCATEGORY_RENDER%,   %KSNAME_WaveSpeaker%,       NuaSync.I.WaveSpeaker
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveSpeaker%,       NuaSync.I.WaveSpeaker
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologySpeaker%,   NuaSync.I.TopologySpeaker
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologySpeaker%,   NuaSync.I.TopologySpeaker
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_WaveMicArray1%,     NuaSync.I.WaveCapture
+AddInterface = %KSCATEGORY_REALTIME%, %KSNAME_WaveMicArray1%,     NuaSync.I.WaveCapture
+AddInterface = %KSCATEGORY_CAPTURE%,  %KSNAME_WaveMicArray1%,     NuaSync.I.WaveCapture
+AddInterface = %KSCATEGORY_AUDIO%,    %KSNAME_TopologyMicArray1%, NuaSync.I.TopologyCapture
+AddInterface = %KSCATEGORY_TOPOLOGY%, %KSNAME_TopologyMicArray1%, NuaSync.I.TopologyCapture
+
+[NuaSync.I.WaveSpeaker]
+AddReg = NuaSync.I.WaveSpeaker.AddReg
+[NuaSync.I.WaveSpeaker.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Name.WaveSpeaker%
+
+[NuaSync.I.TopologySpeaker]
+AddReg = NuaSync.I.TopologySpeaker.AddReg
+[NuaSync.I.TopologySpeaker.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Name.TopologySpeaker%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+[NuaSync.I.WaveCapture]
+AddReg = NuaSync.I.WaveCapture.AddReg
+[NuaSync.I.WaveCapture.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Name.WaveCapture%
+
+[NuaSync.I.TopologyCapture]
+AddReg = NuaSync.I.TopologyCapture.AddReg
+[NuaSync.I.TopologyCapture.AddReg]
+HKR,,CLSID,,%Proxy.CLSID%
+HKR,,FriendlyName,,%Name.TopologyCapture%
+HKR,EP\0,%PKEY_AudioEndpoint_Association%,,%KSNODETYPE_ANY%
+HKR,EP\0,%PKEY_AudioEndpoint_Supports_EventDriven_Mode%,0x00010001,0x1
+
+[NuaSync_Install.NT.Services]
+AddService = NuaSyncCable,0x00000002,NuaSync_Service
+
+[NuaSync_Service]
+DisplayName   = %NuaSync.SvcDesc%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\nuasynccable.sys
+
+[Strings]
+ProviderName = "NuaSync"
+MfgName      = "NuaSync"
+DiskName     = "NuaSync Driver Disk"
+NuaSync.DeviceDesc = "NuaSync Virtual Cable"
+NuaSync.SvcDesc    = "NuaSync Virtual Audio Cable"
+Name.WaveSpeaker     = "NuaSync Wave Playback"
+Name.TopologySpeaker = "NuaSync Topology Playback"
+Name.WaveCapture     = "NuaSync Wave Recording"
+Name.TopologyCapture = "NuaSync Topology Recording"
+
+; Non-localizable; the interface names must match cable/minipairs.h
+KSNAME_WaveSpeaker       = "WaveSpeaker"
+KSNAME_TopologySpeaker   = "TopologySpeaker"
+KSNAME_WaveMicArray1     = "WaveMicArray1"
+KSNAME_TopologyMicArray1 = "TopologyMicArray1"
+Proxy.CLSID          = "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+KSCATEGORY_AUDIO     = "{6994AD04-93EF-11D0-A3CC-00A0C9223196}"
+KSCATEGORY_RENDER    = "{65E8773E-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_CAPTURE   = "{65E8773D-8F56-11D0-A3B9-00A0C9223196}"
+KSCATEGORY_REALTIME  = "{EB115FFC-10C8-4964-831D-6DCB02E6F23F}"
+KSCATEGORY_TOPOLOGY  = "{DDA54A40-1E4C-11D1-A050-405705C10000}"
+KSNODETYPE_ANY       = "{00000000-0000-0000-0000-000000000000}"
+PKEY_AudioEndpoint_Association               = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},2"
+PKEY_AudioEndpoint_Supports_EventDriven_Mode = "{1DA5D803-D492-4EDD-8C23-E0C0FFEE7F0E},7"

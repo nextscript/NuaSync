@@ -1,0 +1,25 @@
+#include <winver.h>
+1 ICON "nuasync.ico"
+1 VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040704B0"
+    BEGIN
+      VALUE "CompanyName", "NuaSync"
+      VALUE "FileDescription", "@NS_DESC@"
+      VALUE "FileVersion", "@PROJECT_VERSION@"
+      VALUE "OriginalFilename", "@NS_FILE@"
+      VALUE "ProductName", "NuaSync"
+      VALUE "ProductVersion", "@PROJECT_VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0407, 0x04B0
+  END
+END
