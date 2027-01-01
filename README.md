@@ -1,4 +1,5 @@
-<img src="icon.png" alt="" width="96">
+<p align="center"><img src="icon.png" width="350" height="350"></p>
+
 
 # NuaSync
 
